@@ -1,0 +1,28 @@
+{
+  "name": "distributed_db_project",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start:couchdb": "docker-compose up -d",
+    "stop:couchdb": "docker-compose down",
+    "start:central": "node central-server/server.js",
+    "start:nodes": "node start-nodes.js",
+    "start:node1": "node nodes/node1/app.js 1 3001",
+    "start:node2": "node nodes/node1/app.js 2 3002",
+    "start:node3": "node nodes/node1/app.js 3 3003",
+    "dev": "nodemon central-server/server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.1.0",
+    "pouchdb": "^9.0.0",
+    "socket.io": "^4.8.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  }
+}
